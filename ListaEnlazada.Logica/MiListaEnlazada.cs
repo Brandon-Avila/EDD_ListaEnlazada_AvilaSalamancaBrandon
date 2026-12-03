@@ -55,7 +55,7 @@ namespace ListaEnlazada.Logica
             }
             else
             {
-                _fin!.Siguiente = nuevo;
+                _fin.Siguiente = nuevo;
                 _fin = nuevo;
             }
 
@@ -80,7 +80,7 @@ namespace ListaEnlazada.Logica
             }
             else if (posicion == _tope)
             {
-                _fin!.Siguiente = nuevo;
+                _fin.Siguiente = nuevo;
                 _fin = nuevo;
             }
             else
@@ -113,7 +113,7 @@ namespace ListaEnlazada.Logica
             }
 
             Nodo anterior = ObtenerNodoEn(posicion - 1);
-            Nodo eliminado = anterior.Siguiente!;
+            Nodo eliminado = anterior.Siguiente;
 
             anterior.Siguiente = eliminado.Siguiente;
 
@@ -138,8 +138,7 @@ namespace ListaEnlazada.Logica
                 throw new ArgumentOutOfRangeException(nameof(cantidad));
 
             if (min >= max)
-                throw new ArgumentException(
-                    "El mínimo debe ser menor que el máximo.");
+                throw new ArgumentException("El mínimo debe ser menor que el máximo.");
 
             _inicio = null;
             _fin = null;
@@ -288,7 +287,7 @@ namespace ListaEnlazada.Logica
         {
             MiListaEnlazada posiciones = new MiListaEnlazada();
 
-            Nodo? actual = _inicio;
+            Nodo actual = _inicio;
             int posicion = 0;
 
             while (actual != null)
@@ -359,8 +358,8 @@ namespace ListaEnlazada.Logica
             if (EstaVacia || _tope == 1)
                 return;
 
-            Nodo? ordenada = null;
-            Nodo? actual = _inicio;
+            Nodo ordenada = null;
+            Nodo actual = _inicio;
 
             while (actual != null)
             {
