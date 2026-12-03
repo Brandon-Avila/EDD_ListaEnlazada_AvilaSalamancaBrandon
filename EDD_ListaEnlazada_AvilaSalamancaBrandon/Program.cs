@@ -14,7 +14,6 @@ namespace ListaEnlazada.UI.Consola
 
             while (!salir)
             {
-
                 Console.WriteLine("======= MENU LISTA ENLAZADA =======");
                 Console.WriteLine("1. Agregar");
                 Console.WriteLine("2. Insertar");
@@ -27,7 +26,10 @@ namespace ListaEnlazada.UI.Consola
                 Console.WriteLine("9. Busqueda Secuencial");
                 Console.WriteLine("10. Busqueda Secuencial Mejorada");
                 Console.WriteLine("11. Buscar Todos");
-                Console.WriteLine("12. Salir");
+                Console.WriteLine("12. Ordenamiento Burbuja");
+                Console.WriteLine("13. Ordenamiento Seleccion");
+                Console.WriteLine("14. Ordenamiento Insercion");
+                Console.WriteLine("15. Salir");
                 Console.WriteLine("===================================");
 
 
@@ -199,8 +201,30 @@ namespace ListaEnlazada.UI.Consola
                                 MostrarTiempo(swTodos.Elapsed);
                                 break;
                             }
-
                         case "12":
+                            EjecutarOrdenamiento(
+                                "Burbuja",
+                                lista,
+                                lista.OrdenamientoBurbuja);
+                            break;
+
+                        // Commit 5: Ordenamiento por Seleccion
+                        case "13":
+                            EjecutarOrdenamiento(
+                                "Seleccion",
+                                lista,
+                                lista.OrdenamientoSeleccion);
+                            break;
+
+                        // Commit 5: Ordenamiento por Insercion
+                        case "14":
+                            EjecutarOrdenamiento(
+                                "Insercion",
+                                lista,
+                                lista.OrdenamientoInsercion);
+                            break;
+                        
+                        case "15":
                             salir = true;
                             Console.WriteLine("Goodbye =)");
                             break;
@@ -223,7 +247,27 @@ namespace ListaEnlazada.UI.Consola
                 }
             }
         }
+        static void EjecutarOrdenamiento(
+            string nombre,
+            MiListaEnlazada lista,
+            Action algoritmo)
+        {
+            Console.WriteLine("\n===== ORDENAMIENTO " + nombre + " =====");
 
+            Console.WriteLine("\nLista antes de ordenar:");
+            Console.WriteLine(lista);
+
+            Stopwatch sw = Stopwatch.StartNew();
+
+            algoritmo();
+
+            sw.Stop();
+
+            Console.WriteLine("\nLista despues de ordenar:");
+            Console.WriteLine(lista);
+
+            MostrarTiempo(sw.Elapsed);
+        }
         static int LeerEntero()
         {
             int numero;
@@ -242,18 +286,7 @@ namespace ListaEnlazada.UI.Consola
 
             Console.WriteLine("\n===== TIEMPO DE EJECUCION =====");
 
-            Console.Write(
-                $"Minutos: {tiempo.TotalMinutes:F6}");
-
-            Console.Write(
-                $"\t Segundos: {tiempo.TotalSeconds:F6}");
-
-            Console.Write(
-                $"\t Milisegundos: {tiempo.TotalMilliseconds:F6}");
-
-            Console.Write(
-                $"\t Nanosegundos estimados: {nanosegundos:F0}");
-
+            Console.Write($"Minutos: {tiempo.TotalMinutes:F6}, Segundos: {tiempo.TotalSeconds:F6}, Milisegundos: {tiempo.TotalMilliseconds:F6}, Nanosegundos: {nanosegundos:F0}");
         }
     }
 }
